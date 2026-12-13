@@ -17,8 +17,9 @@ interface UrlGeneratorInterface
      * Generates URL from named route, arguments, and query parameters.
      *
      * @param string $name Name of the route.
-     * @param array $arguments Argument-value set. Unused arguments will be moved to query parameters, if query
-     * parameter with such name doesn't exist.
+     * @param array $arguments Argument-value set. Omitted arguments fall back to the default set via
+     * {@see setDefaultArgument()}. Passing `null` as a value suppresses the default for this call only.
+     * Unused arguments will be moved to query parameters, if query parameter with such name doesn't exist.
      * @param array $queryParameters Parameter-value set.
      * @param string|null $hash Hash part (fragment identifier) of the URL.
      *
@@ -39,8 +40,9 @@ interface UrlGeneratorInterface
      * Generates absolute URL from named route, arguments, and query parameters.
      *
      * @param string $name Name of the route.
-     * @param array $arguments Argument-value set. Unused arguments will be moved to query parameters, if query
-     * parameter with such name doesn't exist.
+     * @param array $arguments Argument-value set. Omitted arguments fall back to the default set via
+     * {@see setDefaultArgument()}. Passing `null` as a value suppresses the default for this call only.
+     * Unused arguments will be moved to query parameters, if query parameter with such name doesn't exist.
      * @param array $queryParameters Parameter-value set.
      * @param string|null $hash Hash part (fragment identifier) of the URL.
      * @param string|null $scheme Host scheme.
@@ -64,8 +66,10 @@ interface UrlGeneratorInterface
     /**
      * Generate URL from the current route replacing some of its arguments with values specified.
      *
-     * @param array $replacedArguments New argument values indexed by replaced argument names. Unused arguments will be
-     * moved to query parameters, if query parameter with such name doesn't exist.
+     * @param array $replacedArguments New argument values indexed by replaced argument names. Passing `null` as
+     * a value overrides the current route argument and suppresses the default set via {@see setDefaultArgument()}
+     * for this call only. Unused arguments will be moved to query parameters, if query parameter with
+     * such name doesn't exist.
      * @param array $queryParameters Parameter-value set.
      * @param string|null $hash Hash part (fragment identifier) of the URL.
      * @param string|null $fallbackRouteName Name of a route that should be used if current route.
@@ -88,7 +92,8 @@ interface UrlGeneratorInterface
      * Set default argument value.
      *
      * @param string $name Name of argument to provide default value for.
-     * @param bool|float|int|string|Stringable|null $value Default value.
+     * @param bool|float|int|string|Stringable|null $value Default value. Pass `null` to remove previously set
+     * default argument.
      */
     public function setDefaultArgument(string $name, bool|float|int|string|Stringable|null $value): void;
 }
