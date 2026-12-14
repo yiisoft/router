@@ -1,12 +1,15 @@
 # Yii Router Change Log
 
-## 4.0.3 under development
+## 4.1.0 under development
 
 - New #280: Allow to use backed enumerations as route name in `Route::name()` (@KalimeroMK)
 - Chg #295: Deprecate static route and group factories in favor of constructors (@samdark)
 - New #193: Add public constructors for routes and groups and method-specific route classes (@samdark)
 - Enh #276, #292: Explicitly import classes, functions, and constants in the "use" section (@rustamwin, @vjik)
 - Enh #277, #281: Remove restrictions from `prependMiddleware()` and `middleware()` methods (@klsoft-web, @vjik)
+- Enh #301: Define `null` semantics for default arguments in `UrlGeneratorInterface`: passing `null` to
+  `setDefaultArgument()` removes the previously set default, passing `null` as an argument value to URL
+  generation methods suppresses the default for this call only (@vjik)
 
 ## 4.0.2 December 13, 2025
 
