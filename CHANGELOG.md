@@ -1,5 +1,9 @@
 # Yii Router Change Log
 
+## 4.1.1 under development
+
+- no changes in this release.
+
 ## 4.1.0 December 14, 2026
 
 - New #193: Add public constructors for routes and groups and method-specific route classes (@samdark)
